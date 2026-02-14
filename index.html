@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unwritten Studio - Worte werden Welten</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #0066cc;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-image {
+            margin: 2rem 0;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: #0066cc;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            padding: 2rem;
+            border-radius: 8px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .feature h3 {
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature h4 {
+            color: #333;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Quotes Section */
+        .quotes {
+            padding: 4rem 2rem;
+            background: #fafafa;
+        }
+
+        .quotes-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .quote {
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-left: 4px solid #0066cc;
+            border-radius: 4px;
+        }
+
+        .quote p {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .quote-author {
+            color: #999;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .quote-author-name {
+            color: #1a1a1a;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* Laborgeschichten */
+        .labs {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .labs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .labs h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        .partners {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 2rem 0 3rem;
+        }
+
+        .partners img {
+            height: 40px;
+            object-fit: contain;
+        }
+
+        /* Showcases */
+        .showcases {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .showcases-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .showcases h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .showcase-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .showcase-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .showcase-card h3 {
+            padding: 1.5rem;
+            color: #0066cc;
+            font-size: 1.25rem;
+        }
+
+        .showcase-card p {
+            padding: 0 1.5rem 1.5rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Gefährten */
+        .companions {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .companions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .companions h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        .companions-text {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: #666;
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Lab Rooms Grid */
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .labs-grid-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .lab-room {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .lab-room:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .lab-room img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        .lab-room h3 {
+            color: #0066cc;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lab-room p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Team Carousel */
+        .team {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            scroll-behavior: smooth;
+            padding-bottom: 1rem;
+        }
+
+        .carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel::-webkit-scrollbar-track {
+            background: #eee;
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: #0066cc;
+            border-radius: 4px;
+        }
+
+        .team-member {
+            flex: 0 0 280px;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .team-member h3 {
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-member p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #0066cc;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .labs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                display: none;
+            }
+        }
+
+        .container-divider {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+                <text x="10" y="35" font-size="32" font-weight="bold" fill="#1a1a1a">Unwritten</text>
+            </svg>
+        </div>
+        <nav>
+            <a href="#laborgeschichten">Laborgeschichten</a>
+            <a href="#showcases">Showcases</a>
+            <a href="#gefaehrten">Gefährten</a>
+            <a href="#team">Team</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Worte werden Welten</h1>
+            <p>Stell dir vor, deine Texte könnten mit den Nutzern sprechen. Jede Frage beantworten. Jeden Kontext verstehen. Treue Gefährten entführen dich in ein packendes Abenteuer.</p>
+            <p style="color: #999; margin-top: 1.5rem;">Aus starren Inhalten werden emotionale Erlebnisse. Nur deine Vorstellungskraft ist das Limit.</p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature">
+            <h3>Personalisierte</h3>
+            <h4>Erlebnisse</h4>
+            <p>Der Nutzer erhält genau die Informationen, die zu seinem Wissensstand und Zielen passen</p>
+        </div>
+        <div class="feature">
+            <h3>Adaptive</h3>
+            <h4>Inhalte</h4>
+            <p>Statische Inhalte werden zu intelligenten Gesprächspartnern</p>
+        </div>
+        <div class="feature">
+            <h3>Natürliche</h3>
+            <h4>Dialoge</h4>
+            <p>Individuelle Gespräche, die sich vertraut und überraschend zugleich anfühlen</p>
+        </div>
+    </section>
+
+    <!-- Quotes -->
+    <section class="quotes">
+        <div class="quotes-container">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">Was unsere Partner sagen</h2>
+            <div class="quote">
+                <p>"Das begehbare Buch öffnet für mich völlig neue Erzählräume. Geschichten werden zu lebendigen Welten voller Überraschungen, die Leser auf ihre ganz eigene Art entdecken können."</p>
+                <div class="quote-author">
+                    <span class="quote-author-name">Ruben Wickenhäuser</span>
+                    Science Fiction Autor
+                </div>
+            </div>
+            <div class="quote">
+                <p>"This is really interesting, especially for fiction publishers and for booksellers because of its gamified aspects and the ability to explore a book before you buy. You've done a good job on creating something that's fun as well as useful."</p>
+                <div class="quote-author">
+                    <span class="quote-author-name">Tim O'Reilly</span>
+                    Verleger
+                </div>
+            </div>
+            <div class="quote">
+                <p>"Was für ein Fest, Texte nach völlig neuen Aspekten zu durchstöbern, Verbindungen zur Welt außenherum herzustellen - als hätte der Experte persönlich Zeit für ein langes Gespräch."</p>
+                <div class="quote-author">
+                    <span class="quote-author-name">Susann Mürling</span>
+                    Paradiesvogel
+                </div>
+            </div>
+            <div class="quote">
+                <p>"Lernen wird durch Bücher, die den Lernenen lesen regelrecht revolutioniert. Komplexe Sachverhalte werden zu persönlichen, tiefen Gesprächen - als hätte man seinen ganz persönlichen Mentor an der Seite."</p>
+                <div class="quote-author">
+                    <span class="quote-author-name">Tobias von Dewitz</span>
+                    Code Virtuose
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laborgeschichten -->
+    <section class="labs" id="laborgeschichten">
+        <div class="labs-container">
+            <h2>Laborgeschichten</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">Wir erschaffen aus starren Texten lebendige Gesprächspartner, die sich ganz auf ihre Nutzer einlassen. Von Unternehmenskommunikation über Experteninterviews bis hin zu kreativen Storytelling-Projekten entwickeln wir maßgeschneiderte Lösungen.</p>
+            <div class="partners">
+                <img src="https://unwritten.studio/images/S._Fischer_Verlag_Logo.svg" alt="S. Fischer Verlag" style="height: 50px;">
+                <img src="https://unwritten.studio/images/Hugendubel-Logo.svg" alt="Hugendubel" style="height: 50px;">
+                <img src="https://unwritten.studio/images/OReilly_logo_black_rgb.svg" alt="O'Reilly Media" style="height: 50px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcases -->
+    <section class="showcases" id="showcases">
+        <div class="showcases-container">
+            <h2>Showcases</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Unsere laufenden Experimente zum Selbsterleben:</p>
+            <div class="showcase-grid">
+                <div class="showcase-card" onclick="window.open('https://pantopia.world/')">
+                    <div style="background: #e6f0ff; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: #0066cc; font-weight: bold;">Pantopia</span>
+                    </div>
+                    <h3>Pantopia</h3>
+                    <p>Sprich direkt mit Einbug, der starken KI aus dem Roman, die zur Rettung der Menschheit wird.</p>
+                </div>
+                <div class="showcase-card" onclick="window.open('https://companion.unwritten.studio/')">
+                    <div style="background: #e6f0ff; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: #0066cc; font-weight: bold;">Nailing your Thesis</span>
+                    </div>
+                    <h3>Nailing your Thesis</h3>
+                    <p>Erlebe wissenschaftliches Arbeiten mit Nÿt - dem Companion, der Forschungsfragen schärft.</p>
+                </div>
+                <div class="showcase-card" onclick="window.open('https://wastedwetware.com/')">
+                    <div style="background: #e6f0ff; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: #0066cc; font-weight: bold;">Wasted Wetware</span>
+                    </div>
+                    <h3>Wasted Wetware</h3>
+                    <p>Henry verwandelt die täglichen KI-News in bewegende Erlebnisse: zynisch, tiefgehend, ungefiltert.</p>
+                </div>
+                <div class="showcase-card" onclick="window.open('https://open-libraries.world/')">
+                    <div style="background: #e6f0ff; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: #0066cc; font-weight: bold;">Open Libraries</span>
+                    </div>
+                    <h3>Open Libraries</h3>
+                    <p>Brückenbau zwischen Büchern und Menschen. Räume, in denen jeder willkommen ist.</p>
+                </div>
+                <div class="showcase-card" onclick="window.open('https://bso2000.world/')">
+                    <div style="background: #e6f0ff; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: #0066cc; font-weight: bold;">Hallo World</span>
+                    </div>
+                    <h3>Hallo World</h3>
+                    <p>Tauche ein in das Berlin der 90er und erlebe die Geburt des Internets durch Pioniere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gefährten -->
+    <section class="companions" id="gefaehrten">
+        <div class="companions-container">
+            <h2>Packende Gefährten</h2>
+            <div class="companions-text">
+                <p>In unserer interdisziplinären Werkstatt verschmelzen wir Literatur, Technologie und KI zu Companions und Wegbegleitern, die statische Inhalte für Nutzer regelrecht zum Leben erwecken. Es entstehen persönliche Gefährten, die sich vom ersten Moment an ganz auf den Nutzer einlassen – seine Sprache sprechen, seine Leidenschaften teilen und seine Reise begleiten.</p>
+                <p style="margin-top: 1.5rem;">Diese Form der Interaktion schafft eine Verbindung, die sich anfühlt wie mit einer vertrauten Person: spielerisch, aufmerksam und überraschend echt.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lab Rooms -->
+    <section style="padding: 4rem 2rem; background: #f9f9f9;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; text-align: center;">Abtauchen</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">Entdecke unsere Laborräume. Jeder zeigt ein eigenes Universum. In deinem Tempo. Mit deiner Frage.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;">
+                <div class="lab-room" onclick="window.open('https://flow.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Flow</div>
+                    <h3>Flow</h3>
+                    <p>EU AI Act? Ganz ohne Drama.</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://echo.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Echo</div>
+                    <h3>Echo</h3>
+                    <p>Zauberhafte Worte, die zurückkommen</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://lagerfeuer.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Lagerfeuer</div>
+                    <h3>Lagerfeuer</h3>
+                    <p>Die besten Köpfe gehen, ihr Wissen bleibt</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://companion.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Companion</div>
+                    <h3>Companion</h3>
+                    <p>Lernbegleitung mit Persönlichkeit</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://concierge.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Concierge</div>
+                    <h3>Concierge</h3>
+                    <p>Dein Tourguide durchs Verlagsarchiv</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://loop.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Loop</div>
+                    <h3>Loop</h3>
+                    <p>Im Labyrinth von Gödel, Escher, Bach</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://afterglow.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Afterglow</div>
+                    <h3>Afterglow</h3>
+                    <p>Events zeitsouverän nacherleben</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://red.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Red</div>
+                    <h3>Red</h3>
+                    <p>Denke wie dein Gegner</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://kollektiv.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Kollektiv</div>
+                    <h3>Kollektiv</h3>
+                    <p>Safari durch lebenswerte Arbeitsorte</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://spurenlese.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Spurenlese</div>
+                    <h3>Spurenlese</h3>
+                    <p>Erlebe deine Stadt als Abenteuer</p>
+                </div>
+                <div class="lab-room" onclick="window.open('https://wastedwetware.unwritten.studio/')">
+                    <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">Wasted Wetware</div>
+                    <h3>Wasted Wetware</h3>
+                    <p>Übermenschlich, ungefiltert, tiefgründig</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team" id="team">
+        <div class="team-container">
+            <h2>Die Unbeschreiblichen</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">Wir experimentieren an der Grenze zwischen Geschriebenem, Gesprächen und Erlebnissen. Unsere Runde aus zwanzig Autoren, Künstlern, Denkern und Machern verbindet die Leidenschaft für Storytelling und packende Dialoge.</p>
+            <div class="carousel" id="teamCarousel">
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Bernhard Sommerfeld</div>
+                    <h3>Bernhard Sommerfeld</h3>
+                    <p>Internet Pionier • Bücherwurm</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Anjelic Gomez</div>
+                    <h3>Anjelic Gomez</h3>
+                    <p>Resonanzkörper • Neuronenschmiede</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Thor van Horn</div>
+                    <h3>Thor van Horn</h3>
+                    <p>Quantum Kunst • Story Telling</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Melanie Zucker</div>
+                    <h3>Melanie Zucker</h3>
+                    <p>Weltenfängerin • Seelenspiegel</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Timo Tischer</div>
+                    <h3>Timo Tischer</h3>
+                    <p>Stimmengeber • Systemflüsterer</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Frank Gunderman</div>
+                    <h3>Frank Gunderman</h3>
+                    <p>Prompt Poet • Momentenfänger</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Ruben Wickenhäuser</div>
+                    <h3>Ruben Wickenhäuser</h3>
+                    <p>Perry Rhodan Autor • Alienbändiger</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Susann Mürling</div>
+                    <h3>Susann Mürling</h3>
+                    <p>Paradiesvogel • Feuerwerk</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Urs Bade</div>
+                    <h3>Urs Bade</h3>
+                    <p>Designzauber • Stilsicher</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Tobias von Dewitz</div>
+                    <h3>Tobias von Dewitz</h3>
+                    <p>Scraperwall • Datenbändiger</p>
+                </div>
+                <div class="team-member">
+                    <div style="background: #e6f0ff; width: 100%; height: 280px; border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0066cc;">Stefan Probst</div>
+                    <h3>Stefan Probst</h3>
+                    <p>Unruhestifter • Flohzirkusdirektor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Unwritten GmbH</p>
+        <p>
+            <a href="https://www.linkedin.com/company/unwritten-studio/" target="_blank">LinkedIn</a> |
+            <a href="mailto:post@unwritten.studio">Email</a> |
+            <a href="#impressum">Impressum</a> |
+            <a href="#datenschutz">Datenschutz</a>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
